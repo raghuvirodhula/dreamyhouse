@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DH_Sales_Rep</fullName>
+    <label>DH Sales Rep</label>
+    <description>Sales Representative permissions for DreamyHouse — includes Read/Write access to Opportunity Demo Date field.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <fieldPermissions>
+        <field>Opportunity.demoDate__c</field>
+        <readable>true</readable>
+        <editable>true</editable>
+    </fieldPermissions>
+</PermissionSet>

@@ -1,0 +1,79 @@
+<template>
+    <lightning-card title="Demo Date" icon-name="standard:event">
+
+        <div class="slds-var-p-horizontal_medium slds-var-p-bottom_medium">
+
+            <!-- Error banner -->
+            <template lwc:if={error}>
+                <div class="slds-notify slds-notify_alert slds-alert_error error-banner" role="alert">
+                    <lightning-icon icon-name="utility:error" alternative-text="Error" size="x-small"
+                        class="slds-var-m-right_x-small"></lightning-icon>
+                    {errorMessage}
+                </div>
+            </template>
+
+            <!-- Read mode -->
+            <template lwc:if={isReadMode}>
+                <div class="slds-grid slds-grid_vertical-align-center slds-var-m-top_small">
+                    <div class="slds-col">
+                        <template lwc:if={hasDemoDate}>
+                            <p class="slds-text-body_regular slds-var-m-bottom_xx-small">
+                                <strong>{formattedDemoDate}</strong>
+                            </p>
+                            <lightning-badge label={daysLabel} class={badgeClass}></lightning-badge>
+                        </template>
+                        <template lwc:else>
+                            <p class="slds-text-color_weak slds-text-body_small">No demo date set.</p>
+                        </template>
+                    </div>
+
+                    <div class="slds-col slds-no-flex">
+                        <lightning-button-icon
+                            icon-name="utility:edit"
+                            alternative-text="Edit Demo Date"
+                            title="Edit Demo Date"
+                            variant="border-filled"
+                            size="small"
+                            onclick={handleEditClick}
+                        ></lightning-button-icon>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Edit mode -->
+            <template lwc:if={isEditMode}>
+                <div class="slds-var-m-top_small">
+                    <lightning-input
+                        type="date"
+                        label="Demo Date"
+                        value={editValue}
+                        onchange={handleDateChange}
+                        class="slds-var-m-bottom_small"
+                    ></lightning-input>
+
+                    <div class="slds-grid slds-grid_align-end button-row">
+                        <lightning-button
+                            label="Cancel"
+                            onclick={handleCancel}
+                            class="slds-var-m-right_x-small"
+                        ></lightning-button>
+                        <lightning-button
+                            label="Save"
+                            variant="brand"
+                            onclick={handleSave}
+                            disabled={isSaving}
+                        ></lightning-button>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Saving spinner -->
+            <template lwc:if={isSaving}>
+                <div class="slds-var-m-top_small slds-align_absolute-center">
+                    <lightning-spinner alternative-text="Saving…" size="small"></lightning-spinner>
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
