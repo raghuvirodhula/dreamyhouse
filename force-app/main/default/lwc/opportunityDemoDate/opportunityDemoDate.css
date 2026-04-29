@@ -1,0 +1,23 @@
+.badge-overdue lightning-badge {
+    --sds-c-badge-color-background: #fce4e4;
+    --sds-c-badge-text-color: #c23934;
+}
+
+.badge-soon lightning-badge {
+    --sds-c-badge-color-background: #fff3e0;
+    --sds-c-badge-text-color: #dd7a01;
+}
+
+.badge-upcoming lightning-badge {
+    --sds-c-badge-color-background: #e3f5e1;
+    --sds-c-badge-text-color: #2e844a;
+}
+
+.error-banner {
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+}
+
+.button-row {
+    margin-top: 0.5rem;
+}
